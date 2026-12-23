@@ -494,7 +494,7 @@ textarea.field{height:200px;padding:12px 14px;resize:none;line-height:1.5}
 .qcard.est .qq{font-size:clamp(22px,6.6vw,28px)}
 .qcard .qc b{color:#fff}
 .est-display{width:100%;max-width:380px;min-height:86px;border-radius:26px;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:14px 18px}
-.est-display span{font-family:var(--round);font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.est-display span{font-family:var(--round);font-size:44px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .est-display span.ph{color:var(--faint)}
 .est-display span.tick{animation:tick .25s var(--ease)}
 @keyframes tick{40%{transform:translateY(-3px) scale(1.04)}}
@@ -503,8 +503,10 @@ textarea.field{height:200px;padding:12px 14px;resize:none;line-height:1.5}
 .keypad button{height:58px;border-radius:20px;font-family:var(--round);font-size:26px;font-weight:700;color:var(--text);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s}
 .keypad button:active{transform:scale(1.1);background:rgba(255,255,255,.25)}
 .keypad .wide{grid-column:1/-1;height:46px;font-size:22px}
+.est-answer{width:100%;text-align:center}
 .est-answer .l{color:var(--muted);font-size:14px}
-.est-answer .v{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:var(--round);font-weight:900;font-size:clamp(44px,15vw,64px);color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.05}
+.est-answer .v{display:flex;align-items:baseline;justify-content:center;gap:8px;font-family:var(--round);font-weight:900;font-size:clamp(44px,15vw,64px);color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.05;flex-wrap:wrap;row-gap:2px;max-width:100%}
+.est-answer .v span{white-space:nowrap}
 .est-answer .v small{font-size:20px;color:var(--muted);font-weight:700}
 .est-answer .v span.land{animation:land .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes land{40%{transform:scale(1.15)}}
@@ -529,7 +531,7 @@ textarea.field{height:200px;padding:12px 14px;resize:none;line-height:1.5}
 .est-display>div:first-child{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
 .dv-word{color:var(--muted);font-size:14.5px;font-weight:600;min-height:20px}
 .dv-word.late{animation:up .5s var(--ease) backwards 1.75s}
-.zeros{display:flex;gap:6px;width:100%;max-width:380px}.zeros .capsule{flex:1;padding:0 6px;font-size:14px;color:var(--text)}
+.zeros{display:flex;gap:6px;width:100%;max-width:380px}.zeros .capsule{flex:1;padding:0 6px;font-size:14px;color:var(--text);white-space:nowrap}
 .dial-body{gap:12px}
 .dial-val{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80px}
 .dial-val>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -715,7 +717,8 @@ html,body{height:var(--app-h)}
 .scroll{padding-bottom:calc(max(var(--bb,0px), var(--sb)) + 22px)}
 .phase-body,.phase>.phase-body:last-child{padding-bottom:calc(max(var(--bb,0px), var(--sb)) + 22px)}
 #reveal .card-wrap{padding-bottom:calc(var(--bb,0px) + 4px)}
-.bottom-bar .btn{border-radius:99px}
+.bottom-bar .btn{border-radius:99px;white-space:nowrap}
+.bottom-bar .btn.wrap{white-space:normal;line-height:1.2;padding-top:9px;padding-bottom:9px;text-align:center}
 .bottom-bar .btn.primary{color:var(--accent-ink);
   background:color-mix(in srgb,var(--accent) 74%,transparent);background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%);
   -webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
@@ -741,6 +744,8 @@ html,body{height:var(--app-h)}
   border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px -12px rgba(0,0,0,.6)}
 .game-top .stats{pointer-events:none}.game-top .stats>*{pointer-events:auto}
 .stat{background:rgba(22,24,32,.5)}
+.game-top .stats{gap:6px}.game-top .stat{padding:7px 11px;font-size:14px}
+@media (max-width:380px){.game-top .stat{padding:6px 10px;font-size:13.5px}}
 .screen:not(#home) .scroll{padding-top:calc(var(--tb,0px) + 12px)}
 .phase-body{padding-top:calc(var(--tb,0px) + 10px)}
 #reveal.screen,#vote.screen{padding-top:var(--tb,0px)}
@@ -751,6 +756,8 @@ html,body{height:var(--app-h)}
           mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.4) calc(var(--st) * .6),#000 calc(var(--st) + 14px))}
 #vote .phase-body{-webkit-mask-image:none;mask-image:none}
 
+/* Lange deutsche Wörter sauber trennen statt abschneiden */
+.qq,.ptitle,.ptext,.cc-word,.cc-small,.cc-hint,.result-box .w,.tb-card h2,.tb-word{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
   .screen,.cover,.sheet{transition-duration:.2s!important}
@@ -2123,7 +2130,7 @@ function startWWE(){
 function weStats(){ $('#wwe-stats').innerHTML = `<span class="stat">🤔 Frage ${E.i + 1} / ${E.deck.length}</span>`; }
 function weQuestion(){
   const ph = $('#wwe-phase'), item = E.deck[E.i]; E.pick = null; weStats();
-  paint(ph, `<div class="phase-body"><div class="qcard" style="--h:${(30 + E.i * 53) % 360}"><div class="qk">WER WÜRDE EHER …</div><div class="qq">… ${esc(item.q)}?</div><div class="qc">${item.c.icon} ${item.c.name}</div></div>
+  paint(ph, `<div class="phase-body"><div class="qcard" style="--h:${(30 + E.i * 53) % 360}"><div class="qk">WER WÜRDE EHER …</div><div class="qq">…&nbsp;${esc(item.q)}?</div><div class="qc">${item.c.icon} ${item.c.name}</div></div>
     ${E.countdown ? '<button class="btn soft" data-a="cd" style="width:100%;max-width:420px">3·2·1 – Zeigen!</button>' : ''}
     ${E.names.length ? `<p class="ptext" style="font-size:14px">Wer hat die meisten Stimmen?</p><div class="name-chips">${E.names.map((n, k) => `<button class="chip" data-n="${k}">${esc(n)}</button>`).join('')}</div>` : ''}</div>
     <div class="bottom-bar"><button class="btn primary big" data-a="next">${E.i < E.deck.length - 1 ? 'Nächste Frage' : 'Auswertung'}</button>${E.names.length ? '<button class="link" data-a="stats">Beenden &amp; auswerten</button>' : ''}</div>`);
@@ -2656,7 +2663,15 @@ function estSubmit(k, v){
   X.guesses[k] = v; haptic(12);
   if (k < X.names.length - 1) estAsk(k + 1, X.names[k]); else estReveal();
 }
-function sizeDisplay(el){ const len = el.textContent.length; el.style.fontSize = len > 22 ? '22px' : len > 16 ? '28px' : len > 11 ? '36px' : ''; }
+// Zahl so groß wie möglich, aber immer komplett sichtbar (misst die echte Breite)
+function sizeDisplay(el){
+  el.style.fontSize = '';
+  const box = el.closest('.est-answer, .est-display, .dial-val') || el.parentElement;
+  const cs = getComputedStyle(box);
+  const avail = Math.min(box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), innerWidth - 40);
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > avail && size > 16){ size -= 2; el.style.fontSize = size + 'px'; }
+}
 
 /* ---------- Eingabe 1: Tastatur ---------- */
 function estPad(k){
@@ -2664,7 +2679,7 @@ function estPad(k){
   const keys = ['1','2','3','4','5','6','7','8','9',',','0','⌫'];
   paint(ph, `<div class="phase-body" style="gap:12px"><p class="ptext" style="font-size:15px">${esc(q.q)}</p>
     <div class="est-display glass"><div><span id="xd-val" class="ph">?</span>${q.u ? ` <small>${esc(q.u)}</small>` : ''}</div><div class="dv-word" id="xd-word"></div></div>
-    <div class="zeros"><button class="capsule glass" data-z="3">+ Tausend</button><button class="capsule glass" data-z="6">Mio.</button><button class="capsule glass" data-z="9">Mrd.</button><button class="capsule glass" data-z="12">Bio.</button></div>
+    <div class="zeros"><button class="capsule glass" data-z="3">Tsd.</button><button class="capsule glass" data-z="6">Mio.</button><button class="capsule glass" data-z="9">Mrd.</button><button class="capsule glass" data-z="12">Bio.</button></div>
     <div class="keypad">${keys.map(c => `<button class="glass" data-k="${c}">${c}</button>`).join('')}</div></div>
     <div class="bottom-bar"><button class="btn primary big" data-a="ok" disabled>Schätzung abgeben</button></div>`);
   const disp = $('#xd-val', ph), word = $('#xd-word', ph), okb = $('[data-a=ok]', ph);
@@ -2784,10 +2799,11 @@ function countUp(el, target, dur = 1700){
     const p = Math.min(1, (performance.now() - t0) / dur), e = 1 - Math.pow(1 - p, 4);
     // große Zahlen wachsen logarithmisch – so „rast“ man durch die Größenordnungen
     const v = big ? Math.pow(10, Math.log10(Math.abs(target)) * e) : target * e;
-    el.textContent = fmtNum(Math.abs(target) < 1000 ? Math.round(v * 1000) / 1000 : Math.round(v)); sizeDisplay(el);
-    if (p < 1) requestAnimationFrame(step); else { el.textContent = fmtNum(target); sizeDisplay(el); el.classList.add('land'); }
+    el.textContent = fmtNum(Math.abs(target) < 1000 ? Math.round(v * 1000) / 1000 : Math.round(v));
+    if (p < 1) requestAnimationFrame(step); else { el.textContent = fmtNum(target); el.classList.add('land'); }
   };
-  if (calm()){ el.textContent = fmtNum(target); sizeDisplay(el); } else requestAnimationFrame(step);
+  el.textContent = fmtNum(target); sizeDisplay(el); // Größe an der Endzahl ausrichten – springt beim Hochzählen nicht
+  if (!calm()){ el.textContent = '0'; requestAnimationFrame(step); }
 }
 function estAnswerHTML(q){
   const w = bigWord(q.a);
@@ -3201,7 +3217,7 @@ const nvAlive = () => NV.names.filter(n => NV.lives[n] > 0);
 function nvCard(){
   const ph = $('#never-phase'), it = NV.deck[NV.i]; NV.sel = new Set();
   $('#never-stats').innerHTML = `<span class="stat">🙋 ${NV.i + 1} / ${NV.deck.length}</span>${NV.names.length ? `<span class="stat">👥 ${nvAlive().length} im Spiel</span>` : ''}`;
-  paint(ph, `<div class="phase-body"><div class="qcard" style="--h:${(300 + NV.i * 41) % 360}"><div class="qk">ICH HAB NOCH NIE …</div><div class="qq">… ${esc(it.q)}.</div><div class="qc">${it.c.icon} ${it.c.name}</div></div>
+  paint(ph, `<div class="phase-body"><div class="qcard" style="--h:${(300 + NV.i * 41) % 360}"><div class="qk">ICH HAB NOCH NIE …</div><div class="qq">…&nbsp;${esc(it.q)}.</div><div class="qc">${it.c.icon} ${it.c.name}</div></div>
     ${NV.countdown ? '<button class="btn soft" data-a="cd" style="width:100%;max-width:420px">3·2·1 – Hände hoch!</button>' : ''}
     ${NV.names.length ? `<p class="ptext" style="font-size:14px">Wer hat es schon getan? (verliert einen Finger)</p><div class="name-chips">${NV.names.map(n => `<button class="chip${NV.lives[n] ? '' : ' gone'}" data-n="${esc(n)}"${NV.lives[n] ? '' : ' disabled'}>${esc(n)} <small>${'✋'.repeat(Math.min(NV.lives[n], 10)) || '💀'}</small></button>`).join('')}</div>` : ''}</div>
     <div class="bottom-bar"><button class="btn primary big" data-a="next">${NV.i < NV.deck.length - 1 ? 'Nächste Aussage' : 'Auswertung'}</button>${NV.names.length ? '<button class="link" data-a="end">Beenden &amp; auswerten</button>' : ''}</div>`);
@@ -3276,7 +3292,20 @@ $$('#setups .scroll').forEach(sc => sc.addEventListener('scroll', () => sc.close
 document.body.dataset.theme = 'home';
 
 /* ---------- Höhe der schwebenden Knopfleiste messen, damit Inhalte darüber scrollen können ---------- */
+// Knopftexte unten passen immer in eine Zeile – lange Namen machen die Schrift etwas kleiner
+function fitButtons(){
+  $$('.bottom-bar .btn').forEach(btn => {
+    if (!btn.offsetWidth) return;
+    const txt = btn.textContent.trim(); if (btn._fit === txt + btn.offsetWidth) return;
+    btn.style.fontSize = ''; btn.classList.remove('wrap');
+    let size = parseFloat(getComputedStyle(btn).fontSize);
+    while (btn.scrollWidth > btn.clientWidth + 1 && size > 14){ size -= 1; btn.style.fontSize = size + 'px'; }
+    if (btn.scrollWidth > btn.clientWidth + 1) btn.classList.add('wrap'); // notfalls sauber zweizeilig
+    btn._fit = txt + btn.offsetWidth;
+  });
+}
 function syncBars(){
+  fitButtons();
   $$('.screen, .phase').forEach(p => {
     const b = [...p.children].find(c => c.classList.contains('bottom-bar'));
     p.style.setProperty('--bb', b && !b.hidden ? b.offsetHeight + 'px' : '0px');
